@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Open book with a sound wave: placeholder icon until a designed one is added. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M30,40 L52,44 L52,72 L30,68 Z M56,44 L78,40 L78,68 L56,72 Z" />
+    <path
+        android:strokeColor="#FFE9C46A"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:pathData="M40,32 L40,28 M47,33 L47,24 M54,34 L54,20 M61,33 L61,24 M68,32 L68,28" />
+</vector>
