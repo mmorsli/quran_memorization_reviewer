@@ -19,13 +19,28 @@ accent that blurs a letter does not count as a memorization mistake.
 | Module | What it is |
 | --- | --- |
 | `matcher` | Pure Kotlin engine that compares a recitation with the expected text and builds the report. No Android dependencies, so it runs and is tested on any computer. |
-| `app` | Android app (coming next): recording, speech recognition, and report screens. |
+| `speech` | Audio features (NeMo-compatible log-mel), CTC decoding with word timings, and the ONNX Runtime model runner. Also tested on any computer. |
+| `app` | Android app: surah picker, recording, on-device recognition, report, history, English and Arabic. |
 
-## Running the tests
+## Building
+
+The engine modules need only a JDK:
 
 ```
-./gradlew :matcher:test
+SKIP_ANDROID=1 ./gradlew :matcher:test :speech:test
 ```
+
+The app needs the Android SDK and the Quran text, which is downloaded rather than
+committed:
+
+```
+tools/fetch_quran_text.sh
+./gradlew :app:assembleDebug
+```
+
+Every pull request also builds an installable debug APK in GitHub Actions. See
+[docs/PUBLISHING.md](docs/PUBLISHING.md) for hosting the speech model and releasing on
+Google Play, and [PRIVACY.md](PRIVACY.md) for the privacy policy.
 
 ## Data and model licenses
 
