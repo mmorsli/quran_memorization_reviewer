@@ -9,3 +9,4 @@ local.properties
 .cxx
 # Speech models are downloaded at runtime, never committed
 *.onnx
+app/src/main/assets/quran-uthmani.txt

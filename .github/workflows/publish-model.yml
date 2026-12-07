@@ -1,0 +1,37 @@
+# Prepares the speech model and publishes it as a GitHub release the app downloads from.
+# Run it by hand from the Actions tab. It needs a repository secret named HF_TOKEN: a
+# Hugging Face access token from an account that has accepted the model's terms at
+# https://huggingface.co/Muno459/fastconformer-quran
+name: Publish speech model
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag the app downloads from
+        default: model-v1
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "onnx>=1.17" "onnxruntime>=1.20" "huggingface_hub>=0.26" numpy
+      - name: Prepare model
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python tools/prepare_model.py model-out
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          notes="FastConformer Quran speech model (int8) for the app. Licensed under NPL-1.1, non-profit use only; see MODEL_LICENSE.txt."
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "Speech model $TAG" --notes "$notes"
+          gh release upload "$TAG" model-out/* --clobber
