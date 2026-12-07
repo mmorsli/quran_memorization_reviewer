@@ -12,8 +12,8 @@ jobs:
     env:
       SKIP_ANDROID: "1"
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 17
@@ -25,13 +25,13 @@ jobs:
     name: Android app
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 17
-      - uses: android-actions/setup-android@v3
       - uses: gradle/actions/setup-gradle@v4
+      # The runner image already has the Android SDK (ANDROID_HOME).
       - name: Download Quran text from Tanzil
         run: tools/fetch_quran_text.sh
       - name: Unit tests and debug build
